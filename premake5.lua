@@ -129,7 +129,9 @@ filter({"platforms:Linux", "toolset:gcc"})
 
 filter({"platforms:Linux", "language:C++", "toolset:clang"})
   disablewarnings({
-    "deprecated-register"
+    -- Older cxxopts trips -Winteger-overflow under Clang 18+ (-Werror).
+    "deprecated-register",
+    "integer-overflow",
   })
 filter({"platforms:Linux", "language:C++", "toolset:clang", "files:*.cc or *.cpp"})
   buildoptions({
