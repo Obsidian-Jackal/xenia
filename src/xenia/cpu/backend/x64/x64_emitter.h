@@ -163,6 +163,7 @@ class X64Emitter : public Xbyak::CodeGenerator {
             std::vector<SourceMapEntry>* out_source_map);
 
  public:
+#if XE_PLATFORM_WIN32
   // Reserved:  rsp, rsi, rdi
   // Scratch:   rax/rcx/rdx
   //            xmm0-2
@@ -170,6 +171,15 @@ class X64Emitter : public Xbyak::CodeGenerator {
   //            xmm4-xmm15 (save to get xmm3)
   static const int GPR_COUNT = 7;
   static const int XMM_COUNT = 12;
+#else
+  // Reserved:  rsp, r14, r15
+  // Scratch:   rax/rdi/rsi/rcx/rdx
+  //            xmm0-2
+  // Available: rbx, r10-r13
+  //            xmm4-xmm15 (save to get xmm3)
+  static const int GPR_COUNT = 5;
+  static const int XMM_COUNT = 12;
+#endif
 
   static void SetupReg(const hir::Value* v, Xbyak::Reg8& r) {
     auto idx = gpr_reg_map_[v->reg.index];
@@ -211,6 +221,7 @@ class X64Emitter : public Xbyak::CodeGenerator {
   void CallNativeSafe(void* fn);
   void SetReturnAddress(uint64_t value);
 
+  Xbyak::Reg64 GetNativeReg(uint32_t reg);
   Xbyak::Reg64 GetNativeParam(uint32_t param);
 
   Xbyak::Reg64 GetContextReg();

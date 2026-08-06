@@ -227,6 +227,10 @@ std::vector<FileInfo> ListFiles(const std::filesystem::path& path) {
 
     FileInfo info;
 
+    if (ent->d_name[0] == '.') {
+      continue;
+    }
+
     info.name = ent->d_name;
     struct stat st;
     stat((path / info.name).c_str(), &st);
