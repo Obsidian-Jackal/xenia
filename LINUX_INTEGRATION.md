@@ -12,6 +12,7 @@ Sibling experiment worktrees:
 | `xenia-sysv-2018` | `exp/sysv-2018` | Maintainer-preferred SysV (`#2018`) |
 | `xenia-sysv-2228` | `exp/sysv-2228` | Alternate SysV thunk wrapper (`#2228`) |
 | `xenia-linux-full` | `exp/linux-full` | Mirror of preferred full stack |
+| `xenia-cxxopts-221` | `exp/cxxopts-2.2.1` | Trial bump cxxopts → v2.2.1 |
 
 ## Merged upstream PRs
 
@@ -34,9 +35,11 @@ Linux / POSIX:
 
 Local build fix:
 
-- Patched `third_party/cxxopts` signed-range check to avoid negating
-  `numeric_limits<T>::min()` (Clang 18 `-Winteger-overflow` under `-Werror`).
-  Prefer bumping the cxxopts submodule later over keeping this vendor patch.
+- This branch bumps `third_party/cxxopts` to upstream **v2.2.1** (`302302b`).
+  Checked `xenia-base` / `xenia-app` build under Clang 18 `-Werror` with no
+  `-Winteger-overflow`; smoke launch OK (SDL/Vulkan). Keeps
+  `cxxopts::OptionException`. Drops the v2.1.1 vendor `max()+1` patch from
+  `linux-integration`.
 
 ## Intentionally not merged
 
