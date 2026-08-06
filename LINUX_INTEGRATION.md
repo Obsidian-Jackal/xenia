@@ -34,7 +34,9 @@ Linux / POSIX:
 
 Local build fix:
 
-- `premake5.lua`: silence cxxopts `-Winteger-overflow` under Clang 18 (`-Werror`)
+- Patched `third_party/cxxopts` signed-range check to avoid negating
+  `numeric_limits<T>::min()` (Clang 18 `-Winteger-overflow` under `-Werror`).
+  Prefer bumping the cxxopts submodule later over keeping this vendor patch.
 
 ## Intentionally not merged
 
